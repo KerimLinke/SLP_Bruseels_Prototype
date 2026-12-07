@@ -1,46 +1,44 @@
-# Team Brussels – Startup Launchpad 26/27 (UnternehmerTUM)
+CLAUDE.md – Team Brussels Prototype (Startup Launchpad 26/27)
+What we are building
 
-## What this repo is
-Working prototype for our Startup Launchpad project (Module 4: Prototype, Iterate & Test).
-The prototype is used to test our most critical assumptions with real users
-(apprentices and experienced skilled workers in manufacturing SMEs).
+A voice-first web app for manufacturing SMEs that captures the tacit know-how of experienced skilled workers before they retire.
 
-## Problem
-German manufacturing SMEs are losing tacit know-how as experienced (baby boomer)
-skilled workers retire. Exits often happen on short notice (e.g. early retirement
-programs with ~6 months lead time), so there is little structured knowledge transfer.
-Much of this knowledge is visual/practical and never written down.
+Experts narrate what they do while working on non-routine tasks (special machines, rare faults). Later an AI interviewer will ask follow-up questions.
+The recordings are turned into step-by-step tutorials in a searchable library.
+Apprentices / new entrants use the library to solve unfamiliar tasks without having to ask colleagues.
 
-## Our solution (current idea)
-Voice-based software for manufacturing SMEs:
-- In non-routine situations (e.g. a new or special machine, rare edge cases),
-  an AI interviewer guides the experienced worker to talk through what they are
-  doing – while they work.
-- The AI turns this into step-by-step audio tutorials.
-- Tutorials land in a searchable library that apprentices can use on demand,
-  even after the expert has retired.
+This is a university prototype used to test assumptions with real users. Speed and clarity matter more than perfect architecture.
 
-## Target users
-- Knowledge givers: experienced skilled workers close to retirement
-- Knowledge takers: apprentices / less experienced colleagues
-- Buyer: SME production management
+Users and context
+Used on a smartphone on the shop floor: noisy (~85 dB), possibly with gloves, hands often busy.
+Experts record with a headset (our noise test showed the laptop mic fails, the headset works).
+Some users have limited German, so the app is bilingual from day 1: German (default) and English.
+Design rules
+Mobile-first. Must also look fine on a laptop for demos.
+Large touch targets (min. 56 px high), high contrast, few taps, short labels.
+Simple and calm, no clutter. Icons + text on every main button.
+All UI text comes from translation files, never hard-coded strings.
+Tech stack
+Next.js (App Router) + TypeScript + Tailwind CSS.
+Deployed on Vercel (free tier) from GitHub; every push to main goes live.
+i18n: simple JSON dictionaries (/locales/de.json, /locales/en.json) + a language context; selected language saved in localStorage.
+No backend, no database and no login in iteration 1.
+Budget and AI rules
+Zero cost. No paid APIs. Only free tools: browser Web Speech API for speech-to-text, browser speechSynthesis for read-aloud, free-tier LLM APIs later if needed.
+API keys (later) only server-side in environment variables (.env.local, Vercel env vars). Never in client code, never committed. .env* is in .gitignore.
+Privacy
+Recordings may come from real workers later: no names, no company secrets, consent first. Do not add tracking or analytics scripts.
+Current iteration: 1 (base app)
 
-## Prototype goals
-- Simple, clickable/usable flow, not production-ready
-- Core flow: record (guided by AI questions) → generate tutorial → search & play in library
-- Must be easy to demo and to test with users (simple UI, works in the browser, ideally on a phone)
+Home menu with three options:
 
-## Team
-- Vincent – technical product development / prototyping
-- Svenja – project management / coordination
-- Julius – business model, market & competition, go-to-market
-- Kerim – customer discovery, user interviews
+Record – placeholder screen (recording comes in a later iteration)
+Library – placeholder screen (with a few dummy entries is fine)
+Language – switch DE / EN, applies everywhere immediately
 
-## Working agreements
-- Language in code and UI: English
-- Always pull before starting work; one branch per task; merge via pull request
-- Keep it simple: prefer few dependencies and free tools (no paid subscriptions)
-- No real personal data or company-internal content from interviews in the repo
+Out of scope for now: real recording, AI, search, accounts, database, demo scenario content.
 
-## Tech stack
-Next.js (App Router) + TypeScript + Tailwind CSS, no backend. UI text lives in locales/de.json and locales/en.json (German default, choice stored in localStorage). Deploy: Vercel (free Hobby plan).
+Collaboration
+Two people work on this repo with Claude Code (Kerim, Vincent). Work on feature branches, merge via pull requests.
+Keep the code simple and commented where it isn't obvious, so non-developers on the team can follow it.
+Update the "Current iteration" section of this file when an iteration is finished.
