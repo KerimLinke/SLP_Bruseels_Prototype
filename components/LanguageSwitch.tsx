@@ -2,7 +2,7 @@
 
 import { messages, useLanguage, type Locale } from "./LanguageProvider";
 
-const LOCALES: Locale[] = ["de", "en"];
+const LOCALES: Locale[] = ["en", "de"];
 
 export function LanguageSwitch() {
   const { locale, setLocale, t } = useLanguage();

@@ -18,5 +18,5 @@ while both devices are on the same Wi-Fi.
 ## Structure
 - `app/` – pages: `/` (home), `/record`, `/library`
 - `components/` – language provider, language switch, page header
-- `locales/de.json`, `locales/en.json` – **all UI text**. German is the default;
-  the user's choice is saved in `localStorage`. Add a key to both files when adding text.
+- `locales/en.json`, `locales/de.json` – **all UI text**. English is the default;
+  `?lang=de` or `?lang=en` in the URL picks a language, and the user's choice is saved in `localStorage`. Add a key to both files when adding text.

@@ -5,13 +5,19 @@ import de from "@/locales/de.json";
 import en from "@/locales/en.json";
 
 export type Locale = "de" | "en";
-export type Messages = typeof de;
+export type Messages = typeof en;
 
-// `satisfies` makes TypeScript complain if en.json is missing a key from de.json.
-export const messages = { de, en: en satisfies Messages } as const;
+// `satisfies` makes TypeScript complain if de.json is missing a key from en.json.
+export const messages = { en, de: de satisfies Messages } as const;
 
-export const DEFAULT_LOCALE: Locale = "de";
+// English is the default. The server-rendered HTML is always in this language,
+// so link previews, AIs and users without JavaScript see English text.
+export const DEFAULT_LOCALE: Locale = "en";
 const STORAGE_KEY = "locale";
+
+function isLocale(value: string | null): value is Locale {
+  return value === "en" || value === "de";
+}
 
 type LanguageContextValue = {
   locale: Locale;
@@ -24,10 +30,17 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
 
-  // Load the saved choice once on the client (localStorage is not available on the server).
+  // Pick the language once on the client (URL and localStorage don't exist on the server).
+  // Priority: 1) ?lang=en / ?lang=de in the URL (also saved), 2) saved choice, 3) English.
   useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("lang");
+    if (isLocale(fromUrl)) {
+      window.localStorage.setItem(STORAGE_KEY, fromUrl);
+      setLocaleState(fromUrl);
+      return;
+    }
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "de" || saved === "en") setLocaleState(saved);
+    if (isLocale(saved)) setLocaleState(saved);
   }, []);
 
   useEffect(() => {
