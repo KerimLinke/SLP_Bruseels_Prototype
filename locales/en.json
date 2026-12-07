@@ -1,0 +1,54 @@
+{
+  "app": {
+    "title": "Know-how Keeper",
+    "tagline": "Capture experience – for the next generation."
+  },
+  "language": {
+    "code": "EN",
+    "name": "English",
+    "switchLabel": "Language"
+  },
+  "nav": {
+    "back": "Back"
+  },
+  "home": {
+    "record": "Record",
+    "recordHint": "Capture know-how by voice",
+    "library": "Library",
+    "libraryHint": "Search and listen to tutorials"
+  },
+  "record": {
+    "title": "Record",
+    "placeholder": "Soon, an AI will guide you through the recording with questions while you work.",
+    "comingSoon": "Coming in the next iteration"
+  },
+  "library": {
+    "title": "Library",
+    "subtitle": "Sample tutorials (dummy data)",
+    "minutes": "min",
+    "steps": "steps",
+    "entries": [
+      {
+        "id": "1",
+        "title": "Recalibrate the milling machine after a tool change",
+        "machine": "CNC milling machine",
+        "duration": 6,
+        "steps": 8
+      },
+      {
+        "id": "2",
+        "title": "Check an unusual noise on the hydraulic unit",
+        "machine": "Hydraulic press",
+        "duration": 4,
+        "steps": 5
+      },
+      {
+        "id": "3",
+        "title": "Start a clean weld seam on thin sheet metal",
+        "machine": "MIG/MAG welder",
+        "duration": 9,
+        "steps": 11
+      }
+    ]
+  }
+}

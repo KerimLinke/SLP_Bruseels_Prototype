@@ -1,0 +1,54 @@
+{
+  "app": {
+    "title": "Wissensspeicher",
+    "tagline": "Erfahrung festhalten – für die nächste Generation."
+  },
+  "language": {
+    "code": "DE",
+    "name": "Deutsch",
+    "switchLabel": "Sprache"
+  },
+  "nav": {
+    "back": "Zurück"
+  },
+  "home": {
+    "record": "Aufnehmen",
+    "recordHint": "Wissen per Sprache festhalten",
+    "library": "Bibliothek",
+    "libraryHint": "Anleitungen suchen und anhören"
+  },
+  "record": {
+    "title": "Aufnehmen",
+    "placeholder": "Hier führt dich bald eine KI mit Fragen durch die Aufnahme, während du arbeitest.",
+    "comingSoon": "Kommt in der nächsten Iteration"
+  },
+  "library": {
+    "title": "Bibliothek",
+    "subtitle": "Beispiel-Anleitungen (Dummy-Daten)",
+    "minutes": "Min.",
+    "steps": "Schritte",
+    "entries": [
+      {
+        "id": "1",
+        "title": "Fräsmaschine nach Werkzeugwechsel neu kalibrieren",
+        "machine": "CNC-Fräse",
+        "duration": 6,
+        "steps": 8
+      },
+      {
+        "id": "2",
+        "title": "Ungewöhnliches Geräusch am Hydraulikaggregat prüfen",
+        "machine": "Hydraulikpresse",
+        "duration": 4,
+        "steps": 5
+      },
+      {
+        "id": "3",
+        "title": "Schweißnaht bei dünnem Blech sauber ansetzen",
+        "machine": "MIG/MAG-Schweißgerät",
+        "duration": 9,
+        "steps": 11
+      }
+    ]
+  }
+}

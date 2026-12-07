@@ -43,4 +43,4 @@ Voice-based software for manufacturing SMEs:
 - No real personal data or company-internal content from interviews in the repo
 
 ## Tech stack
-(TBD – fill in once decided)
+Next.js (App Router) + TypeScript + Tailwind CSS, no backend. UI text lives in locales/de.json and locales/en.json (German default, choice stored in localStorage). Deploy: Vercel (free Hobby plan).
