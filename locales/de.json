@@ -109,6 +109,7 @@
     "notFound": "Diesen Eintrag gibt es nicht (mehr).",
     "recordedOn": "Aufgenommen am {date}",
     "noAudio": "Beispiel-Eintrag – kein Audio",
+    "download": "Audio herunterladen",
     "transcript": "Transkript",
     "summary": "KI-Zusammenfassung",
     "noTranscript": "Noch kein Transkript.",

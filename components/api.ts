@@ -60,6 +60,7 @@ export type EntryDetail = EntrySummary & {
   updatedAt: string;
   audioUrl: string;
   playbackUrl: string;
+  downloadUrl: string;
   transcript: string;
   summary: string;
 };

@@ -109,6 +109,7 @@
     "notFound": "This entry does not exist (anymore).",
     "recordedOn": "Recorded on {date}",
     "noAudio": "Example entry – no audio",
+    "download": "Download audio",
     "transcript": "Transcript",
     "summary": "AI Summary",
     "noTranscript": "No transcript yet.",

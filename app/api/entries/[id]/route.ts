@@ -2,6 +2,7 @@
 // PUT    /api/entries/:id – edit title, transcript, summary (needs PIN)
 // DELETE /api/entries/:id – delete entry and its audio (needs PIN)
 import { NextResponse } from "next/server";
+import { getDownloadUrl } from "@vercel/blob";
 import { checkPin } from "@/server/pin";
 import { clip, storageError } from "@/server/http";
 import { deleteEntry, getEntry, ID_PATTERN, LIMITS, playbackUrl, saveEntry } from "@/server/storage";
@@ -16,8 +17,10 @@ export async function GET(_request: Request, { params }: Context) {
   try {
     const entry = await getEntry(id);
     if (!entry) return notFound();
+    const url = await playbackUrl(entry);
     return NextResponse.json(
-      { ...entry, playbackUrl: await playbackUrl(entry) },
+      // downloadUrl = same file with ?download=1, so Vercel Blob sends it as a file to save.
+      { ...entry, playbackUrl: url, downloadUrl: getDownloadUrl(url) },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

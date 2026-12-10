@@ -16,6 +16,7 @@ type View = {
   title: string;
   createdAt?: string;
   playbackUrl?: string;
+  downloadUrl?: string;
   transcript: string;
   summary: string;
   isExample: boolean;
@@ -90,7 +91,14 @@ export default function EntryPage() {
           </header>
 
           {view.playbackUrl ? (
-            <audio controls preload="metadata" src={view.playbackUrl} className="w-full" />
+            <div className="flex flex-col gap-3">
+              <audio controls preload="metadata" src={view.playbackUrl} className="w-full" />
+              {view.downloadUrl && (
+                <a href={view.downloadUrl} download className={ui.secondary}>
+                  ⬇️ {t.entry.download}
+                </a>
+              )}
+            </div>
           ) : (
             <p className="rounded-xl bg-slate-100 p-4 text-base text-slate-600">🔇 {t.entry.noAudio}</p>
           )}
