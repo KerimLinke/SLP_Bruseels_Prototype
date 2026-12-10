@@ -15,6 +15,11 @@ export const messages = { en, de: de satisfies Messages } as const;
 export const DEFAULT_LOCALE: Locale = "en";
 const STORAGE_KEY = "locale";
 
+/** Fills placeholders: format("Uploading… {percent}%", { percent: 40 }) → "Uploading… 40%". */
+export function format(text: string, values: Record<string, string | number>) {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => String(values[key] ?? match));
+}
+
 function isLocale(value: string | null): value is Locale {
   return value === "en" || value === "de";
 }

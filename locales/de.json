@@ -11,6 +11,23 @@
   "nav": {
     "back": "Zurück"
   },
+  "common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saving": "Speichert…",
+    "loading": "Lädt…",
+    "tryAgain": "Nochmal versuchen",
+    "errorGeneric": "Etwas ist schiefgelaufen. Bitte Verbindung prüfen und nochmal versuchen.",
+    "errorPinNotConfigured": "Bearbeiten ist noch nicht eingerichtet (EDIT_PIN fehlt auf dem Server)."
+  },
+  "pin": {
+    "title": "PIN eingeben",
+    "hint": "Zum Speichern, Bearbeiten oder Löschen wird eine PIN gebraucht. Du gibst sie nur einmal pro Sitzung ein.",
+    "label": "PIN",
+    "submit": "Weiter",
+    "checking": "Wird geprüft…",
+    "wrong": "Falsche PIN. Bitte nochmal versuchen."
+  },
   "home": {
     "record": "Aufnehmen",
     "recordHint": "Wissen per Sprache festhalten",
@@ -19,36 +36,95 @@
   },
   "record": {
     "title": "Aufnehmen",
-    "placeholder": "Hier führt dich bald eine KI mit Fragen durch die Aufnahme, während du arbeitest.",
-    "comingSoon": "Kommt in der nächsten Iteration"
+    "chooseTitle": "Was möchtest du aufnehmen?",
+    "audioOnly": "Nur Audio",
+    "audioOnlyHint": "Erzähl, was du gerade machst",
+    "video": "Video",
+    "videoHint": "Filme deine Hände bei der Arbeit",
+    "comingSoon": "Kommt bald",
+    "videoComingSoon": "Videoaufnahme kommt in einer späteren Iteration. Bitte nutze vorerst Audio.",
+    "useAudio": "Stattdessen Audio aufnehmen",
+    "headsetHint": "Für beste Ergebnisse Headset anschließen",
+    "start": "Start",
+    "stop": "Stopp",
+    "recording": "Aufnahme läuft",
+    "ready": "Tippe auf Start, wenn du bereit bist",
+    "requesting": "Warte auf Mikrofon-Zugriff…",
+    "level": "Eingangspegel",
+    "reviewTitle": "Anhören",
+    "saveToLibrary": "In Bibliothek speichern",
+    "discard": "Verwerfen",
+    "discardConfirm": "Diese Aufnahme löschen? Das kann nicht rückgängig gemacht werden.",
+    "discardYes": "Ja, verwerfen",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "z. B. Sägeband an der Bandsäge wechseln",
+    "titleRequired": "Bitte einen Titel eingeben.",
+    "uploading": "Lädt hoch… {percent} %",
+    "saveError": "Speichern fehlgeschlagen. Deine Aufnahme ist noch da – bitte nochmal versuchen.",
+    "deniedTitle": "Mikrofon blockiert",
+    "denied": "Die App darf das Mikrofon nicht nutzen. Erlaube es in den Browser-Einstellungen (iPhone: Einstellungen → Apps → Safari → Mikrofon → Erlauben) und versuche es dann nochmal.",
+    "noMic": "Kein Mikrofon gefunden. Bitte Headset anschließen und nochmal versuchen.",
+    "unsupported": "Dieser Browser kann kein Audio aufnehmen. Bitte eine aktuelle Version von Safari oder Chrome verwenden."
   },
   "library": {
     "title": "Bibliothek",
-    "subtitle": "Beispiel-Anleitungen (Dummy-Daten)",
+    "subtitle": "Aufgenommene Anleitungen",
+    "examples": "Beispiele",
+    "example": "Beispiel",
+    "empty": "Noch keine Aufnahmen. Tippe auf dem Startbildschirm auf Aufnehmen, um die erste hinzuzufügen.",
+    "loadError": "Aufnahmen konnten nicht geladen werden.",
     "minutes": "Min.",
     "steps": "Schritte",
     "entries": [
       {
-        "id": "1",
+        "id": "demo-1",
         "title": "Fräsmaschine nach Werkzeugwechsel neu kalibrieren",
         "machine": "CNC-Fräse",
         "duration": 6,
-        "steps": 8
+        "steps": 8,
+        "transcript": "So, das neue Werkzeug ist drin. Bevor ich irgendwas mache, prüfe ich immer den Längenversatz, weil die Maschine das nach einem manuellen Wechsel nicht selbst macht. Ich nehme den Messtaster, fahre langsam auf den Einstellblock und notiere den Wert…",
+        "summary": "## Ziel\nCNC-Fräse nach einem manuellen Werkzeugwechsel neu kalibrieren.\n\n## Schritte\n1. Spindelkegel und Werkzeughalter reinigen.\n2. Werkzeug einsetzen und **Spannung prüfen**.\n3. Werkzeuglänge mit dem Messtaster messen.\n4. Neuen Längenversatz in die Werkzeugtabelle eintragen.\n5. Probeschnitt an Restmaterial machen.\n\n## Achtung\n- Den Versatz-Check **nie** überspringen – ein falscher Wert kann die Spindel beschädigen."
       },
       {
-        "id": "2",
+        "id": "demo-2",
         "title": "Ungewöhnliches Geräusch am Hydraulikaggregat prüfen",
         "machine": "Hydraulikpresse",
         "duration": 4,
-        "steps": 5
+        "steps": 5,
+        "transcript": "Hörst du das Pfeifen? Das ist meistens nicht die Pumpe selbst. Zuerst schaue ich auf den Ölstand im Schauglas, dann fühle ich an der Saugleitung – wenn die kalt ist und vibriert, ist Luft im System…",
+        "summary": "## Ziel\nUrsache für ein Pfeifgeräusch am Hydraulikaggregat finden.\n\n## Schritte\n1. **Ölstand** im Schauglas prüfen.\n2. Saugleitung auf Vibration abtasten.\n3. Filteranzeige kontrollieren.\n4. System entlüften, wenn Luft vermutet wird.\n5. Unter Last nochmal hinhören."
       },
       {
-        "id": "3",
+        "id": "demo-3",
         "title": "Schweißnaht bei dünnem Blech sauber ansetzen",
         "machine": "MIG/MAG-Schweißgerät",
         "duration": 9,
-        "steps": 11
+        "steps": 11,
+        "transcript": "Bei dünnem Blech geht es vor allem um die Wärme. Ich drehe die Spannung weiter runter, als die Tabelle sagt, und hefte erst alle paar Zentimeter, sonst verzieht sich das Blech…",
+        "summary": "## Ziel\nDünnes Blech schweißen, ohne durchzubrennen oder zu verziehen.\n\n## Schritte\n1. Kanten bis aufs blanke Metall reinigen.\n2. Spannung **unter** den Tabellenwert stellen.\n3. Alle 3–4 cm heften.\n4. Kurze Abschnitte schweißen und abkühlen lassen.\n\n## Tipp\nVon der Mitte nach außen arbeiten, damit das Blech gerade bleibt."
       }
     ]
+  },
+  "entry": {
+    "notFound": "Diesen Eintrag gibt es nicht (mehr).",
+    "recordedOn": "Aufgenommen am {date}",
+    "noAudio": "Beispiel-Eintrag – kein Audio",
+    "transcript": "Transkript",
+    "summary": "KI-Zusammenfassung",
+    "noTranscript": "Noch kein Transkript.",
+    "noSummary": "Noch keine Zusammenfassung.",
+    "edit": "Bearbeiten",
+    "editTitle": "Eintrag bearbeiten",
+    "titleLabel": "Titel",
+    "transcriptLabel": "Transkript",
+    "summaryLabel": "KI-Zusammenfassung (Markdown)",
+    "summaryHelp": "## Überschrift · 1. Nummerierter Schritt · **fett**",
+    "saved": "Gespeichert.",
+    "saveError": "Speichern fehlgeschlagen. Bitte nochmal versuchen.",
+    "delete": "Eintrag löschen",
+    "deleteConfirm": "Diesen Eintrag samt Audio endgültig löschen?",
+    "deleteYes": "Ja, löschen",
+    "deleting": "Wird gelöscht…",
+    "deleteError": "Löschen fehlgeschlagen. Bitte nochmal versuchen."
   }
 }

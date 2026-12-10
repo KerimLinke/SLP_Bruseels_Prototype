@@ -11,6 +11,23 @@
   "nav": {
     "back": "Back"
   },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "loading": "Loading…",
+    "tryAgain": "Try again",
+    "errorGeneric": "Something went wrong. Please check your connection and try again.",
+    "errorPinNotConfigured": "Editing is not set up yet (EDIT_PIN is missing on the server)."
+  },
+  "pin": {
+    "title": "Enter PIN",
+    "hint": "A PIN is needed to save, edit or delete. You only enter it once per session.",
+    "label": "PIN",
+    "submit": "Continue",
+    "checking": "Checking…",
+    "wrong": "Wrong PIN. Please try again."
+  },
   "home": {
     "record": "Record",
     "recordHint": "Capture know-how by voice",
@@ -19,36 +36,95 @@
   },
   "record": {
     "title": "Record",
-    "placeholder": "Soon, an AI will guide you through the recording with questions while you work.",
-    "comingSoon": "Coming in the next iteration"
+    "chooseTitle": "What do you want to record?",
+    "audioOnly": "Audio only",
+    "audioOnlyHint": "Talk through what you are doing",
+    "video": "Video",
+    "videoHint": "Film your hands while you work",
+    "comingSoon": "Coming soon",
+    "videoComingSoon": "Video recording is coming in a later iteration. Please use audio for now.",
+    "useAudio": "Record audio instead",
+    "headsetHint": "Connect your headset for best results",
+    "start": "Start",
+    "stop": "Stop",
+    "recording": "Recording",
+    "ready": "Tap Start when you are ready",
+    "requesting": "Waiting for microphone access…",
+    "level": "Input level",
+    "reviewTitle": "Listen back",
+    "saveToLibrary": "Save to library",
+    "discard": "Discard",
+    "discardConfirm": "Delete this recording? This cannot be undone.",
+    "discardYes": "Yes, discard",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. Change the saw blade on the band saw",
+    "titleRequired": "Please enter a title.",
+    "uploading": "Uploading… {percent}%",
+    "saveError": "Saving failed. Your recording is still here – please try again.",
+    "deniedTitle": "Microphone blocked",
+    "denied": "The app is not allowed to use the microphone. Allow it in your browser settings (iPhone: Settings → Apps → Safari → Microphone → Allow), then try again.",
+    "noMic": "No microphone found. Please connect your headset and try again.",
+    "unsupported": "This browser cannot record audio. Please use a current version of Safari or Chrome."
   },
   "library": {
     "title": "Library",
-    "subtitle": "Sample tutorials (dummy data)",
+    "subtitle": "Recorded tutorials",
+    "examples": "Examples",
+    "example": "Example",
+    "empty": "No recordings yet. Tap Record on the home screen to add the first one.",
+    "loadError": "Could not load recordings.",
     "minutes": "min",
     "steps": "steps",
     "entries": [
       {
-        "id": "1",
+        "id": "demo-1",
         "title": "Recalibrate the milling machine after a tool change",
         "machine": "CNC milling machine",
         "duration": 6,
-        "steps": 8
+        "steps": 8,
+        "transcript": "Okay, the new tool is in. Before anything else I always check the length offset, because the machine does not do that by itself after a manual change. I take the touch probe, move slowly down to the setting block and note the value…",
+        "summary": "## Goal\nRecalibrate the CNC milling machine after a manual tool change.\n\n## Steps\n1. Clean the spindle taper and the tool holder.\n2. Insert the tool and **check the clamping**.\n3. Measure the tool length with the touch probe.\n4. Enter the new length offset in the tool table.\n5. Run a test cut on scrap material.\n\n## Watch out\n- **Never** skip the offset check – a wrong value can crash the spindle."
       },
       {
-        "id": "2",
+        "id": "demo-2",
         "title": "Check an unusual noise on the hydraulic unit",
         "machine": "Hydraulic press",
         "duration": 4,
-        "steps": 5
+        "steps": 5,
+        "transcript": "Hear that whining? That is usually not the pump itself. First I look at the oil level in the sight glass, then I feel the suction line – if it is cold and vibrating, there is air in the system…",
+        "summary": "## Goal\nFind the cause of a whining noise on the hydraulic unit.\n\n## Steps\n1. Check the **oil level** in the sight glass.\n2. Feel the suction line for vibration.\n3. Check the filter indicator.\n4. Bleed the system if air is suspected.\n5. Listen again under load."
       },
       {
-        "id": "3",
+        "id": "demo-3",
         "title": "Start a clean weld seam on thin sheet metal",
         "machine": "MIG/MAG welder",
         "duration": 9,
-        "steps": 11
+        "steps": 11,
+        "transcript": "With thin sheet the main thing is heat. I turn the voltage down further than the chart says and I tack every few centimetres first, otherwise the sheet warps…",
+        "summary": "## Goal\nWeld thin sheet metal without burning through or warping.\n\n## Steps\n1. Clean the edges until they are bare metal.\n2. Set the voltage **below** the chart value.\n3. Tack every 3–4 cm.\n4. Weld short sections and let them cool.\n\n## Tip\nWork from the middle outwards to keep the sheet flat."
       }
     ]
+  },
+  "entry": {
+    "notFound": "This entry does not exist (anymore).",
+    "recordedOn": "Recorded on {date}",
+    "noAudio": "Example entry – no audio",
+    "transcript": "Transcript",
+    "summary": "AI Summary",
+    "noTranscript": "No transcript yet.",
+    "noSummary": "No summary yet.",
+    "edit": "Edit",
+    "editTitle": "Edit entry",
+    "titleLabel": "Title",
+    "transcriptLabel": "Transcript",
+    "summaryLabel": "AI Summary (Markdown)",
+    "summaryHelp": "## Heading · 1. Numbered step · **bold**",
+    "saved": "Saved.",
+    "saveError": "Saving failed. Please try again.",
+    "delete": "Delete entry",
+    "deleteConfirm": "Delete this entry and its audio for good?",
+    "deleteYes": "Yes, delete",
+    "deleting": "Deleting…",
+    "deleteError": "Deleting failed. Please try again."
   }
 }
